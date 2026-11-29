@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'au.lny.inkclaude'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'au.lny.inkclaude'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Fixed key committed to this private repo, so each new build installs over the old one
+    // (and keeps your Claude login) instead of failing with a signature mismatch.
+    signingConfigs {
+        ink {
+            storeFile file('ink-claude.keystore')
+            storePassword 'inkclaude-local'
+            keyAlias 'inkclaude'
+            keyPassword 'inkclaude-local'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.ink
+        }
+        debug {
+            signingConfig signingConfigs.ink
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
